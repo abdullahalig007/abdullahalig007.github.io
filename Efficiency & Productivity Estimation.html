@@ -125,14 +125,14 @@
   <link rel="stylesheet" href="/academic-theme.css">
   <link rel="stylesheet" href="/site-navigation.css">
   <script src="/site-navigation.js" defer></script>
-</head>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/portfolio-additions.css"><link rel="canonical" href="https://abdullahalig007.github.io/Efficiency%20%26%20Productivity%20Estimation.html"></head>
 
 <body class="portfolio-inner antialiased min-h-screen flex flex-col relative bg-[#fcfcfc] dark:bg-[#121212] transition-colors duration-500">
 
   <div class="bg-accent"></div>
 
   <!-- Minimalist Navigation -->
-  <header id="site-header"><div class="site-header-wrap"><a class="site-brand" href="/#home">Dr Abdulla<small>Economics &amp; public policy</small></a><button type="button" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/#home">Home</a><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/#policy">Policy</a><a href="/teaching.html">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html" aria-current="page">Efficiency</a><button type="button" id="site-theme-toggle" aria-label="Toggle light or dark mode" aria-pressed="false">Dark mode</button></nav></div></header>
+  <header id="site-header"><div class="site-header-wrap"><a class="site-brand" href="/#home">Dr Abdulla<small>Economics &amp; public policy</small></a><button type="button" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/#home">Home</a><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/policy.html">Policy</a><a href="/teaching.html">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html" aria-current="page">Efficiency</a><button type="button" id="site-theme-toggle" aria-label="Toggle light or dark mode" aria-pressed="false">Dark mode</button></nav></div></header>
 
   <!-- Mobile Menu Overlay -->
   
@@ -205,9 +205,7 @@ xtset farmid year
 assert labor&gt;0 &amp; capital&gt;0 &amp; yield&gt;0 &amp; wage&gt;0 &amp; rental&gt;0
 save "farm_data.dta", replace</code></pre>
           </div>
-          <a href="/code/efficiency/0_generate_data.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 0_generate_data.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/0_generate_data.do" download>0_generate_data.do</a>
         </div>
       </div>
 
@@ -244,9 +242,7 @@ assert te_crs&lt;=te_vrs+1e-8
 gen double se=te_crs/te_vrs
 summarize te_crs te_vrs se, detail</code></pre>
           </div>
-          <a href="/code/efficiency/1_dea_scale.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 1_dea_scale.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/1_dea_scale.do" download>1_dea_scale.do</a>
         </div>
       </div>
 
@@ -276,9 +272,7 @@ assert ce&lt;=te_tech+1e-8
 gen double ae=ce/te_tech
 summarize te_tech ce ae, detail</code></pre>
           </div>
-          <a href="/code/efficiency/2_dea_cost.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 2_dea_cost.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/2_dea_cost.do" download>2_dea_cost.do</a>
         </div>
       </div>
 
@@ -303,9 +297,7 @@ frontier ln_y ln_l ln_k ln_l2 ln_k2 ln_lk, distribution(hnormal)
 predict double te_sfa, te
 summarize te_sfa, detail</code></pre>
           </div>
-          <a href="/code/efficiency/3_sfa_translog.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 3_sfa_translog.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/3_sfa_translog.do" download>3_sfa_translog.do</a>
         </div>
       </div>
 
@@ -335,9 +327,7 @@ predict double ce_sfa, te
 summarize ce_sfa, detail
 * Check monotonicity, concavity and the prediction convention before interpretation.</code></pre>
           </div>
-          <a href="/code/efficiency/4_sfa_cost.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 4_sfa_cost.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/4_sfa_cost.do" download>4_sfa_cost.do</a>
         </div>
       </div>
 
@@ -363,9 +353,7 @@ help sfpanel
 * Specify inefficiency covariates only after confirming syntax.
 * Do not multiply alternative predictions as if they were distinct components.</code></pre>
           </div>
-          <a href="/code/efficiency/6_malmquist.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 5_panel_sfa_bc95.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/5_panel_sfa_bc95.do" download>5_panel_sfa_bc95.do</a>
         </div>
       </div>
 
@@ -389,9 +377,7 @@ assert tfpch&gt;0 &amp; ec&gt;0 &amp; tc&gt;0
 assert abs(tfpch-ec*tc)&lt;1e-6*max(1,abs(tfpch))
 bysort year: summarize tfpch ec tc</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 6_malmquist.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/6_malmquist.do" download>6_malmquist.do</a>
         </div>
       </div>
 
@@ -415,9 +401,7 @@ xtset farmid year
 * Select and verify a solver before estimating directional distances.
 * No package-specific command is asserted here without verification.</code></pre>
           </div>
-          <a href="/code/efficiency/7_luenberger.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 7_luenberger.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/7_luenberger.do" download>7_luenberger.do</a>
         </div>
       </div>
 
@@ -443,9 +427,7 @@ assert ci_lower&lt;=ci_upper
 summarize te_original te_bc ci_lower ci_upper
 * Do not silently truncate bias-corrected scores; inspect and report anomalies.</code></pre>
           </div>
-          <a href="/code/efficiency/8_deaboot.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 8_deaboot.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/8_deaboot.do" download>8_deaboot.do</a>
         </div>
       </div>
 
@@ -471,9 +453,7 @@ gen double tgr=te_meta/te_group
 assert abs(te_meta-te_group*tgr)&lt;1e-8
 bysort region: summarize tgr</code></pre>
           </div>
-          <a href="/code/efficiency/9_metafrontier.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
-            <i class="fas fa-download"></i> 9_metafrontier.do
-          </a>
+          <a class="download-btn text-brand-gold" href="/code/efficiency/9_metafrontier.do" download>9_metafrontier.do</a>
         </div>
       </div>
     </section>
@@ -552,7 +532,7 @@ bysort region: summarize tgr</code></pre>
             </p>
             <div class="flex flex-wrap gap-4 text-sm font-medium">
               <a href="/replication.html" class="text-brand-gold hover:underline"><i class="fas fa-folder-open mr-1"></i> Replication Files</a>
-              <a href="/code/efficiency/README.md" class="text-brand-gold hover:underline"><i class="fas fa-file-code mr-1"></i> Master Do-files</a>
+              <a href="/code/efficiency/README.md" class="text-brand-gold hover:underline"><i class="fas fa-file-code mr-1"></i> Module documentation</a>
               <a href="https://github.com/abdullahalig007/abdullahalig007.github.io" class="text-brand-gold hover:underline"><i class="fab fa-github mr-1"></i> GitHub Repository</a>
             </div>
           </div>
@@ -563,17 +543,7 @@ bysort region: summarize tgr</code></pre>
 
   </main>
 
-  <footer class="mt-auto border-t border-gray-200 dark:border-white/5 py-10">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-      <div class="font-serif text-xl text-gray-900 dark:text-white">Dr Abdulla<span class="text-brand-gold">.</span></div>
-      <p class="text-sm font-light text-gray-600 dark:text-gray-400">&copy; 2026 Dr Abdulla. All rights reserved.</p>
-      <div class="flex gap-4 text-gray-500 dark:text-gray-400">
-        <a href="https://github.com/abdullahalig007" class="hover:text-brand-gold transition"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/dr-abdulla-00793160/" class="hover:text-brand-gold transition"><i class="fab fa-linkedin"></i></a>
-        <a href="https://x.com/abdullahalig07" class="hover:text-brand-gold transition"><i class="fab fa-twitter"></i></a>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="site-footer-wrap"><span>© Dr Abdulla · Academic portfolio</span><nav aria-label="Footer navigation"><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/policy.html">Policy</a><a href="/replication.html">Replication</a><a href="mailto:abdullahalig007@gmail.com">Contact</a></nav></div></footer>
 
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
