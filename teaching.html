@@ -103,6 +103,8 @@
     }
   </style>
   <link rel="stylesheet" href="/academic-theme.css">
+  <link rel="stylesheet" href="/site-navigation.css">
+  <script src="/site-navigation.js" defer></script>
 </head>
 
 <body class="portfolio-inner antialiased min-h-screen flex flex-col relative bg-[#fcfcfc] dark:bg-[#121212] transition-colors duration-500">
@@ -110,10 +112,10 @@
   <div class="bg-accent"></div>
 
   <!-- Minimalist Navigation -->
-  <header class="portfolio-header"><div class="portfolio-nav-wrap"><a class="portfolio-brand" href="/">Dr Abdulla<small>Economics &amp; public policy</small></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/#policy">Policy</a><a href="/teaching.html" aria-current="page">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html">Efficiency</a><button type="button" id="theme-toggle" aria-label="Toggle light or dark mode"><i class="fas fa-adjust" aria-hidden="true"></i> Theme</button></nav><button type="button" id="mobile-toggle" aria-label="Open navigation" aria-controls="mobile-menu">Menu</button></div></header>
+  <header id="site-header"><div class="site-header-wrap"><a class="site-brand" href="/#home">Dr Abdulla<small>Economics &amp; public policy</small></a><button type="button" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/#home">Home</a><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/#policy">Policy</a><a href="/teaching.html" aria-current="page">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html">Efficiency</a><button type="button" id="site-theme-toggle" aria-label="Toggle light or dark mode" aria-pressed="false">Dark mode</button></nav></div></header>
 
   <!-- Mobile Menu Overlay -->
-  <div id="mobile-menu" class="fixed inset-0 bg-[#fcfcfc] dark:bg-[#121212] z-40 hidden flex-col items-center justify-center space-y-6 text-xl font-serif"><button type="button" id="mobile-close" aria-label="Close navigation">Close</button><a href="/">Home</a><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/#policy">Policy</a><a href="/teaching.html" aria-current="page">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html">Efficiency</a><button type="button" id="mobile-theme" style="padding:8px 12px;border:1px solid currentColor;border-radius:4px" aria-label="Toggle light or dark mode">Toggle theme</button></div>
+  
   <a class="portfolio-skip" href="#portfolio-main">Skip to content</a><main id="portfolio-main" class="flex-grow pt-32 pb-20">
     
     <!-- Hero Section -->
@@ -341,37 +343,6 @@
   </footer>
 
   <script>
-    // Theme Toggle Logic
-    const themeToggle = document.getElementById('theme-toggle');
-    const htmlElement = document.documentElement;
-    
-    if (localStorage.getItem('theme') !== 'dark') {
-      htmlElement.classList.remove('dark');
-    } else {
-      htmlElement.classList.add('dark'); 
-    }
-
-    themeToggle.addEventListener('click', () => {
-      htmlElement.classList.toggle('dark');
-      const isDark = htmlElement.classList.contains('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    });
-
-    // Mobile Menu Toggle
-    const mobileBtn = document.getElementById('mobile-toggle');
-    const mobileClose = document.getElementById('mobile-close');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    mobileBtn.addEventListener('click', () => {
-      mobileMenu.classList.remove('hidden');
-      mobileMenu.classList.add('flex');
-    });
-
-    mobileClose.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-      mobileMenu.classList.remove('flex');
-    });
-
     // Scroll Reveal Animation Observer
     const revealElements = document.querySelectorAll('.reveal');
     const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
@@ -387,6 +358,6 @@
 
     revealElements.forEach(el => { revealOnScroll.observe(el); });
   </script>
-<script>(function(){var menu=document.getElementById('mobile-menu'),toggle=document.getElementById('mobile-toggle'),close=document.getElementById('mobile-close'),theme=document.getElementById('theme-toggle'),mt=document.getElementById('mobile-theme');toggle.setAttribute('aria-expanded','false');toggle.addEventListener('click',function(){toggle.setAttribute('aria-expanded','true');close.focus()});close.addEventListener('click',function(){toggle.setAttribute('aria-expanded','false');toggle.focus()});mt.addEventListener('click',function(){theme.click()});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close.click()})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.classList.contains('hidden'))close.click()})})();</script>
+
 </body>
 </html>
