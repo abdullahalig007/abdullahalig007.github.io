@@ -77,13 +77,13 @@
   <link rel="stylesheet" href="/academic-theme.css">
   <link rel="stylesheet" href="/site-navigation.css">
   <script src="/site-navigation.js" defer></script>
-</head>
+<link rel="canonical" href="https://abdullahalig007.github.io/learning-resources.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/portfolio-additions.css"></head>
 
 <body class="portfolio-inner antialiased min-h-screen flex flex-col relative bg-[#fcfcfc] dark:bg-[#121212] transition-colors duration-500">
   <div class="bg-accent"></div>
 
   <!-- Unified Navigation -->
-  <header id="site-header"><div class="site-header-wrap"><a class="site-brand" href="/#home">Dr Abdulla<small>Economics &amp; public policy</small></a><button type="button" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/#home">Home</a><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/#policy">Policy</a><a href="/teaching.html">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html" aria-current="page">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html">Efficiency</a><button type="button" id="site-theme-toggle" aria-label="Toggle light or dark mode" aria-pressed="false">Dark mode</button></nav></div></header>
+  <header id="site-header"><div class="site-header-wrap"><a class="site-brand" href="/#home">Dr Abdulla<small>Economics &amp; public policy</small></a><button type="button" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/#home">Home</a><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/policy.html">Policy</a><a href="/teaching.html">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html" aria-current="page">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html">Efficiency</a><button type="button" id="site-theme-toggle" aria-label="Toggle light or dark mode" aria-pressed="false">Dark mode</button></nav></div></header>
 
   <!-- Mobile Menu Overlay -->
   
@@ -101,7 +101,7 @@
           Templates, Jupyter notebooks, reproducibility frameworks, and advanced Stata resources.
         </div>
       </div>
-    </section>
+    </section><aside class="audit-note"><strong>Teaching drafts:</strong> Verify survey-round layouts, identifiers, multiplier rules, software versions and dependencies before execution. Weighted estimates alone do not establish design-correct standard errors. Causal interpretation requires explicit identification assumptions. <a href="/code/learning/README.md">Script inventory</a> · <a href="/replication.html">Replication guidance</a>.</aside>
 
     <!-- Introductory Academy Information Paths -->
     <section class="max-w-7xl mx-auto px-6 py-12 reveal">
@@ -172,7 +172,7 @@
         <div class="art-card rounded-2xl p-8">
           <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-4 mb-8">
             <h2 class="font-serif text-3xl text-gray-900 dark:text-white flex items-center"><i class="fas fa-file-code text-brand-gold mr-3"></i> Core Replication Scripts</h2>
-            <span class="text-xs font-mono px-3 py-1 bg-brand-gold/10 text-brand-gold rounded-full tracking-wider uppercase">Stata 18 / 19 Checked</span>
+            <span class="text-xs font-mono px-3 py-1 bg-brand-gold/10 text-brand-gold rounded-full tracking-wider uppercase">Execution testing required</span>
           </div>
           
           <div class="space-y-8">
@@ -2086,7 +2086,7 @@ xtreg wage hours ttl_exp tenure married, fe
 *------------------------------------------------------------------------------*
 * 10.12: When to Use Panel Data Methods
 *------------------------------------------------------------------------------*
-display "Training Course Complete: All modules executed successfully!"</code></pre>
+display "Training Course Complete: All modules executed successfully!"</code></pre><a class="text-brand-gold" href="/code/learning/training_vvgnli.do" download>Download training_vvgnli.do</a>
               </div>
             </div>
 
@@ -2344,7 +2344,9 @@ label values CWS stat_code
    down to each individual person's row.
 */
 save "plfs_ind.dta", replace
-merge m:1 hhid using "plfs_hh.dta", force
+merge m:1 hhid using "plfs_hh.dta"
+tab _merge
+assert _merge==3
 drop _merge
 save "plfs.dta", replace
 
@@ -2622,7 +2624,7 @@ svy, subpop(youth): proportion neet_cws, over(sector sex)
 display "--- COMPOSITION OF NEET YOUTH (PS+SS) ---"
 svy, subpop(if youth==1 & neet_psss==1): tabulate prnc_status_code sex, col format(%5.1f)
 
-save "plfs_complete.dta", replace</code></pre>
+save "plfs_complete.dta", replace</code></pre><a class="text-brand-gold" href="/code/learning/plfs_cleaning.do" download>Download plfs_cleaning.do</a>
               </div>
             </div>
 
@@ -2991,7 +2993,7 @@ logit employed i.female##i.gen_edu c.age c.age2 i.sector ///
     [pw=comb_wt], vce(robust)
 
 margins female#gen_edu
-marginsplot</code></pre>
+marginsplot</code></pre><a class="text-brand-gold" href="/code/learning/plfs_advanced.do" download>Download plfs_advanced.do</a>
               </div>
             </div>
 
@@ -3037,11 +3039,13 @@ log using "$log/cleaning_`c(current_date)'.log", replace
 use "$data_raw/raw_data.dta", clear
 missings report
 replace income = . if income == -999
-winsor2 income age, cuts(1 99) replace
-duplicates drop id, force
+* Inspect outliers before specifying a treatment rule.
+summarize income age, detail
+duplicates report id
+isid id
 recode gender (1=0 "Male") (2=1 "Female"), gen(gender_bin)
 save "$data_clean/cleaned_data.dta", replace
-log close</code></pre>
+log close</code></pre><a class="text-brand-gold" href="/code/learning/cleaning.do" download>Download cleaning.do</a>
               </div>
             </div>
 
@@ -3078,7 +3082,7 @@ egen z_age = std(age)
 reshape long sales_, i(id) j(year)
 merge 1:1 id year using "$data_clean/covariates.dta", nogen
 bysort region: egen mean_income = mean(income)
-save "$data_transform/analysis_ready.dta", replace</code></pre>
+save "$data_transform/analysis_ready.dta", replace</code></pre><a class="text-brand-gold" href="/code/learning/transformation.do" download>Download transformation.do</a>
               </div>
             </div>
             
@@ -3116,7 +3120,7 @@ merge m:1 district using "india_db.dta", keepusing(id) nogen
 spmap income using "india_coord.dta", id(id) ///
     fcolor(Blues) clmethod(quantile) clnumber(5) ///
     title("Income by District") legend(pos(4))
-graph export "$output/income_map.pdf", replace</code></pre>
+graph export "$output/income_map.pdf", replace</code></pre><a class="text-brand-gold" href="/code/learning/mapping.do" download>Download mapping.do</a>
               </div>
             </div>
 
@@ -3215,7 +3219,7 @@ eststo clear
 foreach var of varlist read write math science {
     eststo: quietly sum `var'
 }
-esttab using "summary_table.rtf", cells(mean sd) replace</code></pre>
+esttab using "summary_table.rtf", cells(mean sd) replace</code></pre><a class="text-brand-gold" href="/code/learning/master_workflow.do" download>Download master_workflow.do</a>
           </div>
         </div>
       </div>
@@ -3308,17 +3312,7 @@ egen rank = rank(inc), by(region)</code></pre>
 
   </main>
 
-  <footer class="mt-auto border-t border-gray-200 dark:border-white/5 py-10">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-      <div class="font-serif text-xl text-gray-900 dark:text-white">Dr Abdulla<span class="text-brand-gold">.</span></div>
-      <p class="text-sm font-light text-gray-600 dark:text-gray-400">&copy; 2026 Dr Abdulla. All rights reserved.</p>
-      <div class="flex gap-4 text-gray-500 dark:text-gray-400">
-        <a href="https://github.com/abdullahalig007" class="hover:text-brand-gold transition"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/dr-abdulla-00793160/" class="hover:text-brand-gold transition"><i class="fab fa-linkedin"></i></a>
-        <a href="https://x.com/abdullahalig07" class="hover:text-brand-gold transition"><i class="fab fa-twitter"></i></a>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="site-footer-wrap"><span>© Dr Abdulla · Academic portfolio</span><nav aria-label="Footer navigation"><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/policy.html">Policy</a><a href="/replication.html">Replication</a><a href="mailto:abdullahalig007@gmail.com">Contact</a></nav></div></footer>
 
   <!-- Code Highlighting Engines -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
