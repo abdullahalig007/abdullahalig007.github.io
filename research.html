@@ -119,14 +119,14 @@
   <link rel="stylesheet" href="/academic-theme.css">
   <link rel="stylesheet" href="/site-navigation.css">
   <script src="/site-navigation.js" defer></script>
-</head>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/portfolio-additions.css"><link rel="canonical" href="https://abdullahalig007.github.io/research.html"></head>
 
 <body class="portfolio-inner antialiased min-h-screen flex flex-col relative bg-[#fcfcfc] dark:bg-[#121212] transition-colors duration-500">
 
   <div class="bg-accent"></div>
 
   <!-- Minimalist Navigation -->
-  <header id="site-header"><div class="site-header-wrap"><a class="site-brand" href="/#home">Dr Abdulla<small>Economics &amp; public policy</small></a><button type="button" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/#home">Home</a><a href="/cv.html">CV</a><a href="/research.html" aria-current="page">Research</a><a href="/#policy">Policy</a><a href="/teaching.html">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html">Efficiency</a><button type="button" id="site-theme-toggle" aria-label="Toggle light or dark mode" aria-pressed="false">Dark mode</button></nav></div></header>
+  <header id="site-header"><div class="site-header-wrap"><a class="site-brand" href="/#home">Dr Abdulla<small>Economics &amp; public policy</small></a><button type="button" id="site-menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/#home">Home</a><a href="/cv.html">CV</a><a href="/research.html" aria-current="page">Research</a><a href="/policy.html">Policy</a><a href="/teaching.html">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html">Efficiency</a><button type="button" id="site-theme-toggle" aria-label="Toggle light or dark mode" aria-pressed="false">Dark mode</button></nav></div></header>
 
   <!-- Mobile Menu Overlay -->
   
@@ -151,11 +151,12 @@
     <section class="max-w-7xl mx-auto px-6 py-6 reveal">
       <div class="relative max-w-2xl">
         <i class="fas fa-search absolute left-0 top-3.5 text-gray-400"></i>
-        <input id="search-input" type="text" placeholder="Search titles, co-authors, journals..." class="search-input w-full py-3 pl-8 text-gray-900 dark:text-white placeholder-gray-400 text-lg">
+        <input id="search-input" type="text" aria-label="Search publications" placeholder="Search titles, co-authors, journals..." class="search-input w-full py-3 pl-8 text-gray-900 dark:text-white placeholder-gray-400 text-lg">
       </div>
     </section>
 
-    <!-- Publications Lists -->
+    <div class="audit-panel"><label for="publication-year">Publication year</label> <select id="publication-year"><option value="">All years</option><option>2026</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option></select><label for="publication-type">Publication type</label> <select id="publication-type"><option value="">All types</option><option value="journal">Journal articles</option><option value="forthcoming">Forthcoming</option><option value="working">Working papers</option><option value="book">Books and chapters</option></select><p id="publication-count" role="status" aria-live="polite"></p><p class="note">Selected records have been checked against publishers. Other bibliographic details and forthcoming statuses should be confirmed before citation.</p></div>
+<!-- Publications Lists -->
     <section class="max-w-7xl mx-auto px-6 py-12 space-y-12">
       
       <!-- Forthcoming -->
@@ -165,7 +166,7 @@
         </h2>
         <ul class="space-y-6 text-base font-light text-gray-700 dark:text-gray-300 publication-list">
           <li class="pl-4 border-l-2 border-brand-gold">
-            <span class="font-medium text-gray-900 dark:text-white">Abdulla.</span> Technical Efficiency of Contract Farming: Evidence from Potato Farmers in Gujarat. <span class="italic text-gray-900 dark:text-white">Indian Journal of Agricultural Sciences</span> (Accepted, 2025). <span class="text-xs px-2 py-1 ml-2 border border-gray-300 dark:border-gray-600 rounded text-gray-500">WoS (SCI)</span>
+            <span class="font-medium text-gray-900 dark:text-white">Abdulla.</span> Technical Efficiency of Contract Farming: Evidence from Potato Farmers in Gujarat. <span class="italic text-gray-900 dark:text-white">Indian Journal of Agricultural Sciences</span> (Acceptance reported in existing record; status to be reconfirmed). <span class="text-xs px-2 py-1 ml-2 border border-gray-300 dark:border-gray-600 rounded text-gray-500">WoS (SCI)</span>
           </li>
           <li class="pl-4 border-l-2 border-brand-gold">
             <span class="font-medium text-gray-900 dark:text-white">Abdulla & Tariq Masood.</span> Technological Heterogeneity and Energy Efficiency across India's Industrial Sectors: A Meta-Frontier Stochastic Analysis. <span class="italic text-gray-900 dark:text-white">(Forthcoming)</span>. <span class="text-xs px-2 py-1 ml-2 border border-gray-300 dark:border-gray-600 rounded text-gray-500">WoS (SCI)</span>
@@ -195,15 +196,15 @@
             <a href="https://www.epw.in/journal/2026/2/special-articles/farmer-producer-organisations-and-technical.html" class="text-brand-gold hover:underline text-sm ml-2" target="_blank">[Link]</a>
           </li>
           <li class="pb-6 border-b border-gray-100 dark:border-gray-800/50">
-            <span class="font-medium text-brand-gold mr-2">2024</span> Kumar, N. R. & Abdulla. <strong class="text-gray-900 dark:text-white font-medium">Impact of Climate Change on Agriculture in the Indo-Gangetic Plains of India.</strong> <span class="italic">Applied Economics Research Review</span>, 37(1), 71–80.
-            <a href="https://doi.org/10.5958/0974-0279.2022.00006.2" class="text-brand-gold hover:underline text-sm ml-2" target="_blank">[DOI]</a>
+            <span class="font-medium text-brand-gold mr-2">2024</span> Kumar, N. R., Abdulla, Kapoor, S., Singh, N. P., Jha, G. K., &amp; Srivastava, S. K. <strong class="text-gray-900 dark:text-white font-medium">Impact of climate change on agriculture in Indo-Gangetic Plains of India.</strong> <span class="italic">Agricultural Economics Research Review</span>, 37(1), 47–58.
+            <a href="https://doi.org/10.5958/0974-0279.2024.00006.7" class="text-brand-gold hover:underline text-sm ml-2" target="_blank">[DOI]</a>
           </li>
           <li class="pb-6 border-b border-gray-100 dark:border-gray-800/50">
             <span class="font-medium text-brand-gold mr-2">2023</span> Khan, A. S. & Abdulla. <strong class="text-gray-900 dark:text-white font-medium">The Effect of Information Technology on Banking Efficiency.</strong> <span class="italic">Economic & Political Weekly</span>, 58(37), 40–46.
             <a href="https://www.epw.in/journal/2023/37" class="text-brand-gold hover:underline text-sm ml-2" target="_blank">[Link]</a>
           </li>
           <li class="pb-6 border-b border-gray-100 dark:border-gray-800/50">
-            <span class="font-medium text-brand-gold mr-2">2022</span> Kumar, S. & Abdulla. <strong class="text-gray-900 dark:text-white font-medium">Decomposing Productivity Growth in the Indian Sugar Industry.</strong> <span class="italic">Applied Economics Research Review</span>, 35(1), 71–80.
+            <span class="font-medium text-brand-gold mr-2">2022</span> Kumar, S. & Abdulla. <strong class="text-gray-900 dark:text-white font-medium">Decomposing Productivity Growth in the Indian Sugar Industry.</strong> <span class="italic">Agricultural Economics Research Review</span>, 35(1), 71–80.
             <a href="https://doi.org/10.5958/0974-0279.2022.00006.4" class="text-brand-gold hover:underline text-sm ml-2" target="_blank">[DOI]</a>
           </li>
           <li class="pb-6 border-b border-gray-100 dark:border-gray-800/50">
@@ -358,19 +359,9 @@
       </div>
     </section>
 
-  </main>
+  <section class="audit-panel"><h2>Research documentation</h2><p>Publicly listed research projects and methods are complemented by documented teaching examples. Research data and unpublished findings are released only with appropriate permission.</p><p><a href="/replication.html">Data and replication resources</a> · <a href="/policy.html">Policy research portfolio</a></p></section></main>
 
-  <footer class="mt-auto border-t border-gray-200 dark:border-white/5 py-10">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-      <div class="font-serif text-xl text-gray-900 dark:text-white">Dr Abdulla<span class="text-brand-gold">.</span></div>
-      <p class="text-sm font-light text-gray-600 dark:text-gray-400">&copy; 2026 Dr Abdulla. All rights reserved.</p>
-      <div class="flex gap-4 text-gray-500 dark:text-gray-400">
-        <a href="https://github.com/abdullahalig007" class="hover:text-brand-gold transition"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/dr-abdulla-00793160/" class="hover:text-brand-gold transition"><i class="fab fa-linkedin"></i></a>
-        <a href="https://x.com/abdullahalig07" class="hover:text-brand-gold transition"><i class="fab fa-twitter"></i></a>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="site-footer-wrap"><span>© Dr Abdulla · Academic portfolio</span><nav aria-label="Footer navigation"><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/policy.html">Policy</a><a href="/replication.html">Replication</a><a href="mailto:abdullahalig007@gmail.com">Contact</a></nav></div></footer>
 
   <script>
     // Scroll Reveal Animation Observer
@@ -388,21 +379,9 @@
 
     revealElements.forEach(el => { revealOnScroll.observe(el); });
 
-    // Search Logic
-    const searchInput = document.getElementById('search-input');
-    const listItems = document.querySelectorAll('.publication-list li');
-
-    searchInput.addEventListener('input', function(e) {
-      const term = e.target.value.toLowerCase();
-      listItems.forEach(item => {
-        if (item.textContent.toLowerCase().includes(term)) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
-        }
-      });
-    });
-  </script>
+    // Publication search and filters
+const searchInput=document.getElementById('search-input'), year=document.getElementById('publication-year'), type=document.getElementById('publication-type');const entries=[...document.querySelectorAll('.publication-list li')];function filterPublications(){let count=0;for(const item of entries){const text=item.textContent.trim(),head=item.closest('ul')?.previousElementSibling?.textContent.toLowerCase()||'';const group=head.includes('forthcoming')?'forthcoming':head.includes('working')?'working':head.includes('book')?'book':'journal';const y=text.match(/^\s*(\d{4})\b/)?.[1]||'';const show=text.toLowerCase().includes(searchInput.value.toLowerCase())&&(!year.value||year.value===y)&&(!type.value||group===type.value);item.style.display=show?'':'none';if(show)count++;}document.getElementById('publication-count').textContent=count+' matching entries';} [searchInput,year,type].forEach(el=>el.addEventListener('input',filterPublications));filterPublications();
+</script>
 
 </body>
 </html>
