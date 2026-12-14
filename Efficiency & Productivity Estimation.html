@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Dr Abdulla">
-  <meta name="description" content="Complete Guide to Efficiency & Productivity Estimation: DEA, SFA, Malmquist, Bootstrapped, Metafrontier — with Full Stata Code">
+  <meta name="description" content="Efficiency and productivity methods: illustrative code, methodological notes and diagnostic templates">
   <title>Dr Abdulla | Efficiency & Productivity</title>
 
   <!-- Tailwind CSS -->
@@ -147,10 +147,10 @@
           <h1 class="text-5xl lg:text-6xl font-serif text-gray-900 dark:text-white">Efficiency &<br>Productivity.</h1>
         </div>
         <div class="text-gray-600 dark:text-gray-400 font-light text-lg max-w-sm">
-          Complete Guide: DEA, SFA, Malmquist, Bootstrapped, and Metafrontier with Full Stata Code.
+          Teaching guide: DEA, SFA, Malmquist, bootstrap and metafrontier methods. Includes illustrative code and score-validation templates.
         </div>
       </div>
-    </section>
+    </section><aside class="audit-note"><strong>Methodological status:</strong> Revised teaching drafts, not execution-tested. Modules 1, 2, 6, 8 and 9 are score-validation templates requiring external estimates; modules 5 and 7 are methodological outlines. Consult the <a href="/code/efficiency/README.md">module documentation</a> before use.</aside>
 
     <!-- Search Bar -->
     <section class="max-w-7xl mx-auto px-6 py-6 reveal">
@@ -174,42 +174,38 @@
           <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Creates 200 farms × 5 years with realistic inefficiency, prices, and regions for testing models.</p>
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
-* -------------------------------------------------
-* 0. CREATE SYNTHETIC PANEL DATA
-* -------------------------------------------------
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+version 17.0
 clear all
+set more off
 set seed 13579
 set obs 1000
-gen farmid = ceil(_n/5)
-gen year   = 2018 + mod(_n-1,5)
-gen region = ceil(runiform()*3)
-gen education = runiform(6,18)
-gen rain      = 800 + rnormal(0,150)
-
-gen ln_l = ln(20 + rnormal(0,5))
-gen ln_k = ln(50 + rnormal(0,12))
-gen ln_l2 = ln_l^2
-gen ln_k2 = ln_k^2
-gen ln_lk = ln_l*ln_k
-
-gen u = abs(rnormal(0,0.3))
-gen v = rnormal(0,0.15)
-
-gen ln_y_true = 2.5 + 0.4*ln_l + 0.3*ln_k - 0.05*ln_l2 - 0.04*ln_k2 + 0.06*ln_lk - u + v
-gen yield = exp(ln_y_true)
-
-gen wage   = cond(region==1, 120, cond(region==2, 140, 160)) + rnormal(0,10)
-gen rental = cond(region==1, 300, cond(region==2, 350, 400)) + rnormal(0,20)
-
-gen labor  = exp(ln_l)
-gen capital= exp(ln_k)
-gen total_cost = wage*labor + rental*capital
-
-save "farm_data.dta", replace
-            </code></pre>
+gen long farmid = ceil(_n/5)
+bysort farmid: gen int year = 2017 + _n
+by farmid: gen byte region = ceil(runiform()*3) if _n==1
+by farmid: replace region=region[1]
+by farmid: gen double education=runiform(6,18) if _n==1
+by farmid: replace education=education[1]
+gen double rain=max(1,800+rnormal(0,150))
+gen double labor=exp(rnormal(ln(20),.25))
+gen double capital=exp(rnormal(ln(50),.25))
+gen double ln_l=ln(labor)
+gen double ln_k=ln(capital)
+gen double ln_l2=ln_l^2
+gen double ln_k2=ln_k^2
+gen double ln_lk=ln_l*ln_k
+gen double u=abs(rnormal(0,.3))
+gen double v=rnormal(0,.15)
+gen double yield=exp(2.5+.4*ln_l+.3*ln_k-.05*ln_l2-.04*ln_k2+.06*ln_lk-u+v)
+gen double wage=max(1,120+20*(region-1)+rnormal(0,10))
+gen double rental=max(1,300+50*(region-1)+rnormal(0,20))
+gen double total_cost=wage*labor+rental*capital
+isid farmid year
+xtset farmid year
+assert labor&gt;0 &amp; capital&gt;0 &amp; yield&gt;0 &amp; wage&gt;0 &amp; rental&gt;0
+save "farm_data.dta", replace</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
+          <a href="/code/efficiency/0_generate_data.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 0_generate_data.do
           </a>
         </div>
@@ -231,45 +227,24 @@ save "farm_data.dta", replace
             </thead>
             <tbody>
               <tr><td class="text-gray-700 dark:text-gray-300">1.00</td><td class="text-gray-700 dark:text-gray-300">Fully efficient on the frontier</td></tr>
-              <tr><td class="text-gray-700 dark:text-gray-300">0.80 – 0.99</td><td class="text-gray-700 dark:text-gray-300">Moderately inefficient</td></tr>
-              <tr><td class="text-gray-700 dark:text-gray-300">&lt; 0.80</td><td class="text-gray-700 dark:text-gray-300">Highly inefficient</td></tr>
+              <tr><td>Below 1</td><td>Relative inefficiency; magnitude depends on orientation and reference technology. No universal threshold.</td></tr>
             </tbody>
           </table>
 
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
-* VRS
-use "farm_data.dta", clear
-keep if year==2022
-dea labor capital = yield, rts(vrs) saving(dea_vrs, replace)
-rename te te_vrs
-keep farmid te_vrs
-save dea_vrs, replace
-
-* CRS
-use "farm_data.dta", clear
-keep if year==2022
-dea labor capital = yield, rts(crs) saving(dea_crs, replace)
-rename te te_crs
-keep farmid te_crs
-save dea_crs, replace
-
-* Merge & Compare
-use dea_vrs, clear
-merge 1:1 farmid using dea_crs, nogen
-gen se = te_crs / te_vrs
-summarize te_vrs te_crs se, detail
-
-* Visual Diagnostics
-histogram te_vrs, freq normal title("TE – VRS") name(vrs, replace)
-histogram te_crs, freq normal title("TE – CRS") name(crs, replace)
-histogram se, freq normal title("Scale Efficiency") name(se, replace)
-graph combine vrs crs se, cols(3) title("DEA Diagnostics")
-graph export "dea_diagnostics.pdf", replace
-            </code></pre>
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+* Prepare matched input-oriented CRS and VRS DEA scores using a documented solver.
+* Required file: dea_scores.dta with farmid, te_crs, te_vrs; scores on (0,1].
+use "dea_scores.dta", clear
+isid farmid
+assert inrange(te_crs,0,1) &amp; inrange(te_vrs,0,1)
+assert te_crs&gt;0 &amp; te_vrs&gt;0
+assert te_crs&lt;=te_vrs+1e-8
+gen double se=te_crs/te_vrs
+summarize te_crs te_vrs se, detail</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
+          <a href="/code/efficiency/1_dea_scale.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 1_dea_scale.do
           </a>
         </div>
@@ -283,35 +258,25 @@ graph export "dea_diagnostics.pdf", replace
           <span class="text-xs font-sans px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-gray-600 dark:text-gray-400 ml-auto md:ml-4">Cost Min</span>
         </h3>
         <div class="collapse-content mt-4">
-          <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Cost Efficiency = min cost / observed cost. Allocative Efficiency = CE / TE.</p>
+          <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Cost efficiency = minimum feasible cost at the unit's input prices / observed cost. Allocative efficiency = CE / input-oriented TE under the same technology.</p>
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
-use "farm_data.dta", clear
-keep if year==2022
-gen total_cost = wage*labor + rental*capital
-
-* Technical (VRS)
-merge 1:1 farmid using dea_vrs, nogen
-rename te_vrs te_tech
-
-* Cost DEA
-dea total_cost = yield, rts(vrs) saving(costdea, replace)
-rename te ce
-keep farmid ce total_cost
-tempfile cost
-save `cost'
-
-use dea_vrs, clear
-merge 1:1 farmid using `cost', nogen
-gen ae = ce / te_tech
-summarize te_tech ce ae, detail
-
-twoway (scatter ce te_tech), ytitle("Cost Efficiency") xtitle("Technical Efficiency")
-graph export "cost_vs_tech.pdf", replace
-            </code></pre>
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+* Obtain farm-specific minimum cost from a cost-minimising DEA linear programme:
+* min_lambda w_i'X lambda subject to Y lambda &gt;= y_i,
+* lambda &gt;= 0 and sum(lambda)=1 (VRS).
+* Required file: cost_scores.dta with farmid, min_cost, total_cost, te_tech.
+* Technical efficiency must be input-oriented under the same technology.
+use "cost_scores.dta", clear
+isid farmid
+assert total_cost&gt;0 &amp; min_cost&gt;0
+assert te_tech&gt;0 &amp; te_tech&lt;=1
+gen double ce=min_cost/total_cost
+assert ce&lt;=te_tech+1e-8
+gen double ae=ce/te_tech
+summarize te_tech ce ae, detail</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
+          <a href="/code/efficiency/2_dea_cost.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 2_dea_cost.do
           </a>
         </div>
@@ -328,21 +293,17 @@ graph export "cost_vs_tech.pdf", replace
           <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Flexible functional form. Technical Efficiency = exp(–u).</p>
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+version 17.0
 use "farm_data.dta", clear
 keep if year==2022
-gen ln_y = ln(yield)
-gen ln_l = ln(labor)
-gen ln_k = ln(capital)
-
-sfcross ln_y ln_l ln_k c.ln_l#c.ln_l c.ln_l#c.ln_k c.ln_k#c.ln_k, dist(tnormal) vhet(rain) uhet(education) emean(education)
-predict te_sfa, te
-summarize te_sfa
-histogram te_sfa, freq normal kdensity title("SFA TE")
-graph export "sfa_te_dist.pdf", replace
-            </code></pre>
+gen double ln_y=ln(yield)
+* ln_l, ln_k and their second-order terms already exist.
+frontier ln_y ln_l ln_k ln_l2 ln_k2 ln_lk, distribution(hnormal)
+predict double te_sfa, te
+summarize te_sfa, detail</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
+          <a href="/code/efficiency/3_sfa_translog.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 3_sfa_translog.do
           </a>
         </div>
@@ -358,20 +319,23 @@ graph export "sfa_te_dist.pdf", replace
           <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Cost function incorporating stochastic inefficiency components.</p>
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+version 17.0
 use "farm_data.dta", clear
 keep if year==2022
-gen ln_c = ln(wage*labor + rental*capital)
-gen ln_y = ln(yield)
-gen ln_w = ln(wage)
-gen ln_r = ln(rental)
-
-sfcross ln_c ln_y ln_w ln_r c.ln_y#c.ln_w c.ln_y#c.ln_r c.ln_w#c.ln_r, cost dist(hnormal)
-predict ce_sfa, te
-summarize ce_sfa
-            </code></pre>
+* Normalise cost and the wage by the rental price to impose price homogeneity.
+gen double ln_c_r=ln(total_cost/rental)
+gen double ln_y=ln(yield)
+gen double ln_w_r=ln(wage/rental)
+gen double y2=ln_y^2
+gen double w2=ln_w_r^2
+gen double yw=ln_y*ln_w_r
+frontier ln_c_r ln_y ln_w_r y2 w2 yw, cost distribution(hnormal)
+predict double ce_sfa, te
+summarize ce_sfa, detail
+* Check monotonicity, concavity and the prediction convention before interpretation.</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
+          <a href="/code/efficiency/4_sfa_cost.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 4_sfa_cost.do
           </a>
         </div>
@@ -384,24 +348,22 @@ summarize ce_sfa
           5. Panel SFA: BC95
         </h3>
         <div class="collapse-content mt-4">
-          <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Separates persistent and transient inefficiency over time.</p>
+          <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Models time-varying inefficiency effects; does not separately identify persistent and transient components.</p>
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+* Battese-Coelli (1995): time-varying inefficiency effects, not a persistent/transient decomposition.
 use "farm_data.dta", clear
+isid farmid year
 xtset farmid year
-gen ln_y = ln(yield)
-gen ln_l = ln(labor)
-gen ln_k = ln(capital)
-
-sfpanel ln_y ln_l ln_k, model(bc95) uhet(education) vhet(rain) timetrend
-predict te_persistent, tebc
-predict te_transient, jlms
-gen te_total = te_persistent * te_transient
-bysort year: sum te_total
-            </code></pre>
+gen double ln_y=ln(yield)
+* Review the installed sfpanel package's help for BC95 syntax and predictions.
+which sfpanel
+help sfpanel
+* Specify inefficiency covariates only after confirming syntax.
+* Do not multiply alternative predictions as if they were distinct components.</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
+          <a href="/code/efficiency/6_malmquist.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 5_panel_sfa_bc95.do
           </a>
         </div>
@@ -418,13 +380,14 @@ bysort year: sum te_total
           <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Total Factor Productivity Change (TFPCH) = Efficiency Change (EC) × Technological Change (TC).</p>
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
-ssc install malmq, replace
-use "farm_data.dta", clear
-malmq labor capital = yield, rts(vrs) time(year) id(farmid) saving(malmq_out, replace)
-use malmq_out, clear
-bysort t: sum tfpch ec tc
-            </code></pre>
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+* Malmquist decomposition: import matched positive index outputs from a documented solver.
+* Required malmq_out.dta variables: farmid, year, tfpch, ec, tc.
+use "malmq_out.dta", clear
+isid farmid year
+assert tfpch&gt;0 &amp; ec&gt;0 &amp; tc&gt;0
+assert abs(tfpch-ec*tc)&lt;1e-6*max(1,abs(tfpch))
+bysort year: summarize tfpch ec tc</code></pre>
           </div>
           <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 6_malmquist.do
@@ -440,17 +403,19 @@ bysort t: sum tfpch ec tc
           <span class="text-xs font-sans px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-gray-600 dark:text-gray-400 ml-auto md:ml-4">Additive</span>
         </h3>
         <div class="collapse-content mt-4">
-          <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Handles zero and negative values structurally better than Malmquist.</p>
+          <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">An additive measure based on directional distance functions; feasibility and direction must be checked.</p>
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
-ssc install luenberger, replace
-luenberger labor capital = yield, time(year) id(farmid) saving(luen_out, replace)
-use luen_out, clear
-bysort t: sum luen
-            </code></pre>
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+* Luenberger indicator uses directional distance functions.
+* The direction vector, reference technology and sign convention must be documented.
+use "farm_data.dta", clear
+isid farmid year
+xtset farmid year
+* Select and verify a solver before estimating directional distances.
+* No package-specific command is asserted here without verification.</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
+          <a href="/code/efficiency/7_luenberger.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 7_luenberger.do
           </a>
         </div>
@@ -467,16 +432,18 @@ bysort t: sum luen
           <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Bias-corrected Technical Efficiency with 95% Confidence Intervals.</p>
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
-ssc install deaboot, replace
-use "farm_data.dta", clear
-keep if year==2022
-deaboot labor capital = yield, rts(vrs) reps(2000) dots saving(boot_out, replace)
-use boot_out, clear
-gen te_bc = te_original - (_b_te - te_original)
-            </code></pre>
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+* Required bootstrap_results.dta: farmid, te_original, mean_boot_te, ci_lower, ci_upper.
+* Bootstrap estimates must come from a documented frontier bootstrap, not ordinary resampling.
+use "bootstrap_results.dta", clear
+isid farmid
+gen double bias=mean_boot_te-te_original
+gen double te_bc=te_original-bias
+assert ci_lower&lt;=ci_upper
+summarize te_original te_bc ci_lower ci_upper
+* Do not silently truncate bias-corrected scores; inspect and report anomalies.</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
+          <a href="/code/efficiency/8_deaboot.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 8_deaboot.do
           </a>
         </div>
@@ -489,20 +456,22 @@ gen te_bc = te_original - (_b_te - te_original)
           9. Metafrontier
         </h3>
         <div class="collapse-content mt-4">
-          <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Technology Gap Ratio (TGR) = TE<sub>group</sub> / TE<sub>meta</sub>.</p>
+          <p class="mb-4 font-light text-gray-700 dark:text-gray-300 text-sm">Technology Gap Ratio (TGR) = TE<sub>meta</sub> / TE<sub>group</sub> under conventional bounded efficiency scores.</p>
           <div class="relative group">
             <button class="copy-btn absolute top-3 right-3 text-xs border border-white/20 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">Copy</button>
-            <pre><code class="language-stata">
-ssc install metafrontier, replace
-use "farm_data.dta", clear
-keep if year==2022
-metafrontier labor capital = yield, group(region) rts(vrs) saving(meta_out, replace)
-use meta_out, clear
-gen tgr = te_group / te_meta
-bysort region: sum tgr
-            </code></pre>
+            <pre><code class="language-stata">* Teaching draft; not execution-tested. Check installed package documentation and output definitions.
+* Required metafrontier_scores.dta: farmid, region, te_group, te_meta.
+* Use consistent input/output orientation and a common enveloping metafrontier.
+use "metafrontier_scores.dta", clear
+isid farmid
+assert te_group&gt;0 &amp; te_group&lt;=1
+assert te_meta&gt;0 &amp; te_meta&lt;=1
+assert te_meta&lt;=te_group+1e-8
+gen double tgr=te_meta/te_group
+assert abs(te_meta-te_group*tgr)&lt;1e-8
+bysort region: summarize tgr</code></pre>
           </div>
-          <a href="#" class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
+          <a href="/code/efficiency/9_metafrontier.do" download class="download-btn inline-flex items-center gap-2 mt-2 text-sm font-medium text-brand-gold hover:text-gray-900 dark:hover:text-white transition-colors">
             <i class="fas fa-download"></i> 9_metafrontier.do
           </a>
         </div>
@@ -582,9 +551,9 @@ bysort region: sum tgr
               Downloadable replication packages, master do-files, variable dictionaries, workflow templates, and empirical examples for productivity estimation research.
             </p>
             <div class="flex flex-wrap gap-4 text-sm font-medium">
-              <a href="#" class="text-brand-gold hover:underline"><i class="fas fa-folder-open mr-1"></i> Replication Files</a>
-              <a href="#" class="text-brand-gold hover:underline"><i class="fas fa-file-code mr-1"></i> Master Do-files</a>
-              <a href="#" class="text-brand-gold hover:underline"><i class="fab fa-github mr-1"></i> GitHub Repository</a>
+              <a href="/replication.html" class="text-brand-gold hover:underline"><i class="fas fa-folder-open mr-1"></i> Replication Files</a>
+              <a href="/code/efficiency/README.md" class="text-brand-gold hover:underline"><i class="fas fa-file-code mr-1"></i> Master Do-files</a>
+              <a href="https://github.com/abdullahalig007/abdullahalig007.github.io" class="text-brand-gold hover:underline"><i class="fab fa-github mr-1"></i> GitHub Repository</a>
             </div>
           </div>
 
@@ -667,16 +636,7 @@ bysort region: sum tgr
       });
     }
 
-    // Dynamic Download Generator
-    document.querySelectorAll('pre code').forEach((code, index) => {
-      const link = code.parentElement.parentElement.querySelector('.download-btn');
-      if (link) {
-        const blob = new Blob([code.innerText], {type: 'text/plain'});
-        link.href = URL.createObjectURL(blob);
-        link.download = link.textContent.trim();
-      }
-    });
-
+    // Downloads use committed files.
     // Scroll Reveal Animation Observer
     const revealElements = document.querySelectorAll('.reveal');
     const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
