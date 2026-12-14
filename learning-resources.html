@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en-GB" class="scroll-smooth dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -74,56 +74,22 @@
     .tab-content.active { display: block; animation: fadeIn 0.5s; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   </style>
+  <link rel="stylesheet" href="/academic-theme.css">
 </head>
 
-<body class="antialiased min-h-screen flex flex-col relative bg-[#fcfcfc] dark:bg-[#121212] transition-colors duration-500">
+<body class="portfolio-inner antialiased min-h-screen flex flex-col relative bg-[#fcfcfc] dark:bg-[#121212] transition-colors duration-500">
   <div class="bg-accent"></div>
 
   <!-- Unified Navigation -->
-  <header class="fixed w-full top-0 z-50 bg-[#fcfcfc]/90 dark:bg-[#121212]/90 backdrop-blur-md border-b border-gray-200 dark:border-white/5 transition-colors duration-500">
-    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="/" class="font-serif text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
-        Dr Abdulla<span class="text-brand-gold">.</span>
-      </a>
-      
-      <!-- Desktop Nav -->
-      <nav class="hidden xl:flex items-center space-x-6 text-sm font-medium tracking-wide">
-        <a href="/" class="hover-underline text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">About</a>
-        <a href="/cv.html" class="hover-underline text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">CV</a>
-        <a href="/research.html" class="hover-underline text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Research</a>
-        <a href="/teaching.html" class="hover-underline text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Teaching</a>
-        <a href="/resource.html" class="hover-underline text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Resources</a>
-        <a href="/learning-resources.html" class="hover-underline active text-brand-gold">Learning</a>
-        <a href="/Efficiency & Productivity Estimation.html" class="hover-underline text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Efficiency</a>
-        
-        <button id="theme-toggle" class="ml-4 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-300" aria-label="Toggle Theme">
-          <i class="fas fa-adjust"></i>
-        </button>
-      </nav>
-
-      <!-- Mobile Menu Button -->
-      <button id="mobile-toggle" class="xl:hidden text-2xl text-gray-800 dark:text-white">
-        <i class="fas fa-bars"></i>
-      </button>
-    </div>
-  </header>
+  <header class="portfolio-header"><div class="portfolio-nav-wrap"><a class="portfolio-brand" href="/">Dr Abdulla<small>Economics &amp; public policy</small></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/#policy">Policy</a><a href="/teaching.html">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html" aria-current="page">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html">Efficiency</a><button type="button" id="theme-toggle" aria-label="Toggle light or dark mode"><i class="fas fa-adjust" aria-hidden="true"></i> Theme</button></nav><button type="button" id="mobile-toggle" aria-label="Open navigation" aria-controls="mobile-menu">Menu</button></div></header>
 
   <!-- Mobile Menu Overlay -->
-  <div id="mobile-menu" class="fixed inset-0 bg-[#fcfcfc] dark:bg-[#121212] z-40 hidden flex-col items-center justify-center space-y-6 text-xl font-serif">
-    <button id="mobile-close" class="absolute top-6 right-6 text-3xl text-gray-800 dark:text-white"><i class="fas fa-times"></i></button>
-    <a href="/" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition-colors">About</a>
-    <a href="/cv.html" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition-colors">CV</a>
-    <a href="/research.html" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition-colors">Research</a>
-    <a href="/teaching.html" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition-colors">Teaching</a>
-    <a href="/resource.html" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition-colors">Resources</a>
-    <a href="/learning-resources.html" class="text-brand-gold">Learning</a>
-    <a href="/Efficiency & Productivity Estimation.html" class="text-gray-800 dark:text-gray-200 hover:text-brand-gold transition-colors">Efficiency</a>
-  </div>
+  <div id="mobile-menu" class="fixed inset-0 bg-[#fcfcfc] dark:bg-[#121212] z-40 hidden flex-col items-center justify-center space-y-6 text-xl font-serif"><button type="button" id="mobile-close" aria-label="Close navigation">Close</button><a href="/">Home</a><a href="/cv.html">CV</a><a href="/research.html">Research</a><a href="/#policy">Policy</a><a href="/teaching.html">Teaching</a><a href="/resource.html">Resources</a><a href="/learning-resources.html" aria-current="page">Learning</a><a href="/Efficiency%20%26%20Productivity%20Estimation.html">Efficiency</a><button type="button" id="mobile-theme" style="padding:8px 12px;border:1px solid currentColor;border-radius:4px" aria-label="Toggle light or dark mode">Toggle theme</button></div>
 
-  <main class="flex-grow pt-32 pb-20">
+  <a class="portfolio-skip" href="#portfolio-main">Skip to content</a><main id="portfolio-main" class="flex-grow pt-32 pb-20">
     
     <!-- Hero Section -->
-    <section class="max-w-7xl mx-auto px-6 py-12 reveal">
+    <section class="portfolio-hero max-w-7xl mx-auto px-6 py-12 reveal">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-gray-200 dark:border-gray-800 pb-8">
         <div>
           <p class="text-sm font-semibold tracking-widest uppercase text-brand-gold mb-3">Academic Platform</p>
@@ -3359,7 +3325,7 @@ egen rank = rank(inc), by(region)</code></pre>
     // Theme Toggle Logic
     const themeToggle = document.getElementById('theme-toggle');
     const htmlElement = document.documentElement;
-    if (localStorage.getItem('theme') === 'light') { htmlElement.classList.remove('dark'); } 
+    if (localStorage.getItem('theme') !== 'dark') { htmlElement.classList.remove('dark'); } 
     else { htmlElement.classList.add('dark'); }
 
     themeToggle.addEventListener('click', () => {
@@ -3427,5 +3393,6 @@ egen rank = rank(inc), by(region)</code></pre>
     }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
     revealElements.forEach(el => { revealOnScroll.observe(el); });
   </script>
+<script>(function(){var menu=document.getElementById('mobile-menu'),toggle=document.getElementById('mobile-toggle'),close=document.getElementById('mobile-close'),theme=document.getElementById('theme-toggle'),mt=document.getElementById('mobile-theme');toggle.setAttribute('aria-expanded','false');toggle.addEventListener('click',function(){toggle.setAttribute('aria-expanded','true');close.focus()});close.addEventListener('click',function(){toggle.setAttribute('aria-expanded','false');toggle.focus()});mt.addEventListener('click',function(){theme.click()});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close.click()})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.classList.contains('hidden'))close.click()})})();</script>
 </body>
 </html>
