@@ -1,0 +1,47 @@
+name: Academic website checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      external_links:
+        description: Probe external URLs (advisory report)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/check_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Browser checks
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/site-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          node tests/browser-check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-cv
+          path: public-cv.pdf
+      - name: External link audit
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.external_links }}
+        run: python tests/check_site.py --external
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.external_links }}
+        with:
+          name: external-link-report
+          path: external-link-report.tsv
