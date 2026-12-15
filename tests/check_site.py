@@ -17,7 +17,9 @@ class Page(HTMLParser):
         self.feed(text)
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
-        if tag in ("pre","script","style"): self.skip+=1
+        if tag in ("pre","script","style"):
+            if tag=="script" and a.get("src"): self.refs.append(a["src"])
+            self.skip+=1
         if self.skip: return
         if a.get("id"): self.ids.append(a["id"])
         if tag=="html": self.lang=a.get("lang")
